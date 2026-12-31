@@ -241,6 +241,11 @@ def transcribe_file(
 _ERROR_HINTS = [
     ("confirm your age", "🔞 age-restricted: needs YouTube cookies (see README)"),
     ("content is age-restricted", "🔞 needs an age-verified account and fresh cookies"),
+    (
+        "comfortable for some audiences",
+        "🔞 TikTok wants a login: sign in to TikTok in your browser, then re-run with "
+        "--cookies-from-browser <browser>",
+    ),
     ("page needs to be reloaded", "🍪 YouTube rejected the cookies: re-export or drop them"),
     ("not a bot", "🤖 YouTube bot check: sign in via cookies, or pause and re-run later"),
     ("403", "if this keeps happening: uv tool upgrade transcribe"),
@@ -314,6 +319,7 @@ _PER_VIDEO_ERRORS = (
     "private video",
     "video unavailable",
     "members-only",
+    "comfortable for some audiences",
     "premiere",
 )
 STOP_AFTER_SAME_FAILURES = 5

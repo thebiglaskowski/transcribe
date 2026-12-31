@@ -308,6 +308,14 @@ Check one age-restricted video before a long run. If downloads start failing wit
 needs to be reloaded", remove `cookies_file` — the run stops by itself after 5 identical
 failures in a row, and a re-run picks up where it left off.
 
+### TikTok: "This post may not be comfortable for some audiences"
+
+TikTok only shows these posts to signed-in accounts. Sign in to TikTok in your browser, then:
+
+```bash
+transcribe --cookies-from-browser chromium "https://www.tiktok.com/@user/video/123"
+```
+
 ### `libcublas.so.12 is not found`
 
 The `nvidia-cublas-cu12` / `nvidia-cudnn-cu12` wheels are missing from your install (they live in the optional `[cuda]` extra). Reinstall with the GPU extra:

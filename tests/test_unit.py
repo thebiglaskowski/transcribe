@@ -554,6 +554,11 @@ def test_short_error_trims_ytdlp_preamble_and_adds_hint():
     assert short_error(age) == (
         "Sign in to confirm your age · 🔞 age-restricted: needs YouTube cookies (see README)"
     )
+    tiktok = RuntimeError(
+        "ERROR: [TikTok] 123: This post may not be comfortable for some audiences."
+        " Log in for access. Use --cookies-from-browser or --cookies for the authentication."
+    )
+    assert "--cookies-from-browser <browser>" in short_error(tiktok)
     assert short_error(ValueError("boom")) == "boom"
     assert short_error(ValueError()) == "ValueError"
 
